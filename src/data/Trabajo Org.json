@@ -1,12 +1,12 @@
 {
     "root": {
-        "comentario": "Usar o nome da empresa em minúsculo",
-        "xpath": "//ul[contains(@class, 'list-group')]/li[.//img[contains(translate(@alt, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'Nome da Empresa')]]"
+        "comentario": "Trocar 'Nome da Empresa' pelo nome exato da empresa (como aparece no card), em minúsculo e com acentos. Comparação exata (=), não contains.",
+        "xpath": "//text()[translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZÁÀÂÃÉÊÍÓÔÕÚÇ', 'abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúç') = 'Nome da Empresa']/ancestor::*[contains(@class, 'job')][1]"
     },
     "titulo": {
         "posclick": "",
         "comentario": "",
-        "xpath": "//ul[@class='list-group nf-job-list']/li//a",
+        "xpath": ".//h3/a",
         "processadores": [
             {
                 "nome": "padraoTitulo",
@@ -32,49 +32,31 @@
     "cidade": {
         "posclick": "",
         "comentario": "",
-        "xpath": "//*[@class='lnr lnr-map-marker mr-2']/following-sibling::text( )",
+        "xpath": ".//span[contains(@class, 'location')]",
         "processadores": [
             {
                 "nome": "",
-                "tipo": "SpliFirst",
+                "tipo": "SplitFirst",
                 "de": ",",
                 "para": ""
             },
             {
                 "nome": "",
-                "tipo": "",
-                "de": "",
-                "para": ""
-            },
-            {
-                "nome": "",
-                "tipo": "",
-                "de": "",
-                "para": ""
+                "tipo": "Replace",
+                "de": "Brasil",
+                "para": "São Paulo"
             }
         ]
     },
     "estado": {
         "posclick": "",
         "comentario": "",
-        "xpath": "//*[@class='lnr lnr-map-marker mr-2']/following-sibling::text( )",
+        "xpath": "",
         "processadores": [
             {
                 "nome": "",
-                "tipo": "Replace",
-                "de": ", Brasil",
-                "para": ""
-            },
-            {
-                "nome": "",
-                "tipo": "RegexMatch",
-                "de": ",.+",
-                "para": ""
-            },
-            {
-                "nome": "",
-                "tipo": "Replace",
-                "de": ",",
+                "tipo": "",
+                "de": "",
                 "para": ""
             }
         ]
@@ -118,9 +100,9 @@
     },
     "paginacao": {
         "tipo": "",
-        "comentario": "",
-        "parametro": "",
-        "rota_principal": "",
+        "comentario": "Só quando a busca tiver página 2 (link ?page=2 na paginação). Rota principal = URL do próprio robô (exemplo abaixo).",
+        "parametro": "?page=2",
+        "rota_principal": "https://br.trabajo.org/empregos-atri",
         "script": ""
     },
     "total_vagas": {

@@ -175,7 +175,7 @@ Este app é hoje um VISUALIZADOR do conceito; o que importa levar adiante é o c
   commit 2e752a3, 2026-09-16).
 - `Tipo.vue` mostra o texto fixo "Processador tipo" no ramo só-`de`; os outros componentes mostram o `de`.
 - Dados com variações de grafia (convivem com o app sem efeito na tela): `posclick: "treu"` em WEBCV 2
-  (truthy), `tipo: "SpliFirst"` em Glassdoor e Trabajo Org, `nome: ","` em Zoho Recruit,
+  (truthy), `tipo: "SpliFirst"` em Glassdoor, `nome: ","` em Zoho Recruit,
   `paginacao.tipo` `intercept` vs `Intercept`. Um consumidor estrito destes JSONs verá essas variações.
 - `Glassdoor`, `Izi RH` e `Trabajo Org` não usam o placeholder `padraoDescricao`.
 - `padrao.json` aparece no menu como um mapa a mais ("padrao").
