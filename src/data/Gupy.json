@@ -1,12 +1,12 @@
 {
     "root": {
-        "comentario": "Sempre inserir // no final da URL",
-        "xpath": "//*[@data-testid='job-list__listitem']/a"
+        "comentario": "A lista é montada pelo script da paginação (Eval), que lê todas as vagas da página 1 no __NEXT_DATA__ e cria <ul id='orion-vagas'>. No Designer o root mostra 0 resultados (a prévia não roda o Eval): é esperado, a prova é a passagem do robô. XPath absoluto, nunca ./a.",
+        "xpath": "//ul[@id='orion-vagas']/li"
     },
     "titulo": {
         "posclick": "",
-        "comentario": "",
-        "xpath": "//*[@data-testid='job-list__listitem-href']/div/div[1]/text( )",
+        "comentario": "Manter o processador padrão do título.",
+        "xpath": "//ul[@id='orion-vagas']/li/a",
         "processadores": [
             {
                 "nome": "padraoTitulo",
@@ -31,38 +31,32 @@
     },
     "cidade": {
         "posclick": "",
-        "comentario": "Em caso de filtro não inserir processador de Trabalho Remoto",
-        "xpath": "//*[@data-testid='job-list__listitem-href']/div/div[2]",
+        "comentario": "Cidade já vem limpa do script (sem SplitFirst '-', que cortaria Embu-Guaçu). Vaga remota vem como 'Trabalho Remoto': trocar pela cidade da empresa (é por empresa, ex.: Campinas, Porto Alegre); sem esse processador se o mapa original não tinha. Em caso de filtro não inserir processador de Trabalho Remoto.",
+        "xpath": "//ul[@id='orion-vagas']/li/span[@class='cidade']",
         "processadores": [
             {
                 "nome": "",
-                "tipo": "SplitFirst",
-                "de": "-",
+                "tipo": "RegexReplace",
+                "de": "Trabalho Remoto",
+                "para": "São Paulo"
+            },
+            {
+                "nome": "",
+                "tipo": "RegexReplace",
+                "de": "e Remoto",
                 "para": ""
             }
         ]
     },
     "estado": {
         "posclick": "",
-        "comentario": "",
-        "xpath": "//*[@data-testid='job-list__listitem-href']/div/div[2]",
+        "comentario": "Não usar: o campo estado foi removido dos mapas Gupy.",
+        "xpath": "",
         "processadores": [
             {
                 "nome": "",
-                "tipo": "SplitLast",
-                "de": "-",
-                "para": ""
-            },
-            {
-                "nome": "",
-                "tipo": "Replace",
-                "de": " e ",
-                "para": "&"
-            },
-            {
-                "nome": "",
-                "tipo": "SplitFirst",
-                "de": "&",
+                "tipo": "",
+                "de": "",
                 "para": ""
             }
         ]
@@ -82,8 +76,8 @@
     },
     "url_detalhe": {
         "tipo": "href",
-        "comentario": "",
-        "xpath": "//*[@data-testid='job-list__listitem']/a"
+        "comentario": "Elemento a, SEM /@href. O link já sai absoluto do script (detalhe com ?jobBoardSource=gupy_public_page). Sem // no fim da URL: o truque não funciona mais.",
+        "xpath": "//ul[@id='orion-vagas']/li/a"
     },
     "salario": {
         "posclick": "",
@@ -106,10 +100,10 @@
     },
     "paginacao": {
         "tipo": "eval",
-        "comentario": "",
+        "comentario": "Não clica em próxima página: o script lê TODAS as vagas da página 1 (+2 créditos ScrapingBee por robô por passagem). O campo precisa existir como paginação (Eval). O script não pode ter // (o legado corta). O aviso 'Página 2 igual a uma já lida' no log é o fim esperado.",
         "parametro": "eval",
         "rota_principal": "script",
-        "script": "document.querySelector('svg[data-testid=\"ChevronRightRoundedIcon\"]')?.closest('button')?.click();"
+        "script": "if (!document.getElementById('orion-vagas')) {\n  var orionX = new XMLHttpRequest();\n  orionX.open('GET', location.href, false);\n  orionX.send();\n  var orionM = orionX.responseText.match(/<script id=\"__NEXT_DATA__\"[^>]*>([\\s\\S]*?)<\\/script>/);\n  if (orionM) {\n    var orionBase = new URL(location.href).searchParams.get('url') || location.href;\n    var orionLista = document.createElement('ul');\n    orionLista.id = 'orion-vagas';\n    JSON.parse(orionM[1]).props.pageProps.jobs.forEach(function (v) {\n      var e = (v.workplace && v.workplace.address) || {};\n      var li = document.createElement('li');\n      var a = document.createElement('a');\n      a.href = new URL('/jobs/' + v.id + '?jobBoardSource=gupy_public_page', orionBase).href;\n      a.textContent = v.title;\n      li.appendChild(a);\n      var c = document.createElement('span');\n      c.className = 'cidade';\n      c.textContent = e.city || ((v.workplace && v.workplace.workplaceType) === 'remote' ? 'Trabalho Remoto' : '');\n      li.appendChild(c);\n      var u = document.createElement('span');\n      u.className = 'uf';\n      u.textContent = e.stateShortName || '';\n      li.appendChild(u);\n      var t = document.createElement('span');\n      t.className = 'modelo';\n      t.textContent = (v.workplace && v.workplace.workplaceType) || '';\n      li.appendChild(t);\n      orionLista.appendChild(li);\n    });\n    document.body.appendChild(orionLista);\n  }\n}\n"
     },
     "total_vagas": {
         "posclick": "",
