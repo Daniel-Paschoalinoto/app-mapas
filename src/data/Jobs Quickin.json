@@ -124,10 +124,10 @@
     },
     "paginacao": {
         "tipo": "",
-        "comentario": "",
+        "comentario": "Sem acento no script (o robô decodifica em ASCII). Página 1 não faz nada; da 2 em diante abre a página direto pela URL (parâmetro jobs_, com sublinhado).",
         "parametro": "eval",
         "rota_principal": "script",
-        "script": "document.querySelector('[aria-label=\"Próxima página\"]').click();"
+        "script": "var orionPg = orion.orionMap.page; if (orionPg > 1) { location.href = location.origin + location.pathname + '?jobs_=' + encodeURIComponent('{\"filters\":{},\"page\":' + orionPg + '}'); }"
     },
     "total_vagas": {
         "posclick": "",
